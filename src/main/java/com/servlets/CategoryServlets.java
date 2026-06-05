@@ -59,12 +59,13 @@ public class CategoryServlets extends HttpServlet {
 		out.println("</tr>");
 		out.println("</thead>");
 		out.println("<tbody>");
-		
+		  
 		try (ResultSet req = pstGetCategory.executeQuery()) {
 			while(req.next()) {
 				out.println("<tr>");
 				out.println("<td>"+req.getString("categoryNAme")+"</td>");
 				out.println("<td>"+req.getString("categoryDescription")+"</td>");				
+				out.println("<td><img src ="+req.getString("categoryImageUrl")+" heigth='100' width='100'></td>");				
 				out.println("</tr>");
 			}
 		} catch (SQLException e) {
