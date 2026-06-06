@@ -44,7 +44,7 @@ public class CategoryServlets extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		// response.getWriter().append("Served at: ").append(request.getContextPath());
+		// response.getWriter().append("Served at: ").append(req.getContextPath());
 		PrintWriter out = response.getWriter();
 
 		out.println("<html>");
@@ -60,12 +60,12 @@ public class CategoryServlets extends HttpServlet {
 		out.println("</thead>");
 		out.println("<tbody>");
 		  
-		try (ResultSet req = pstGetCategory.executeQuery()) {
-			while(req.next()) {
+		try (ResultSet result = pstGetCategory.executeQuery()) {
+			while(result.next()) {
 				out.println("<tr>");
-				out.println("<td>"+req.getString("categoryNAme")+"</td>");
-				out.println("<td>"+req.getString("categoryDescription")+"</td>");				
-				out.println("<td><img src ="+req.getString("categoryImageUrl")+" heigth='100' width='100'></td>");				
+				out.println("<td> <a href ='Product?categoryId="+result.getInt("categoryId")+"'>"+result.getString("categoryNAme")+"</td>");
+				out.println("<td>"+result.getString("categoryDescription")+"</td>");				
+				out.println("<td><img src ="+result.getString("categoryImageUrl")+" heigth='100' width='100'></td>");				
 				out.println("</tr>");
 			}
 		} catch (SQLException e) {
@@ -80,13 +80,13 @@ public class CategoryServlets extends HttpServlet {
 	}
 
 	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
+	 * @see HttpServlet#doPost(HttpServletreq req, HttpServletResponse
 	 *      response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	protected void doPost(HttpServletRequest req, HttpServletResponse response)
 			throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		doGet(request, response);
+		doGet(req, response);
 	}
 
 }
